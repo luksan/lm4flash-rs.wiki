@@ -10,6 +10,13 @@ assert srst
 ### Setup and ctrl
 `qSupported` -> `PacketSize=1828;qXfer:memory-map:read+` initializes the interface
 
+
+### Flash programming
+`vFlashWrite:{address:08x}:<escaped data>` -> writes data to flash at given address
+
+`vFlashErase:{address:08x},{len:08x}` -> erase a flash page. send 0,0 to erase the entire flash
+
+### Other
 `resettype` -> 
 
 `stepirq` -> 
@@ -64,8 +71,6 @@ These are sent hex encoded.
 
 `debug unlock` -> clears all flash and user settings, device as new. GDBUnlock.
 
-`debug disable` -> sent when closing the interface. GDBClose.
-
 `debug hreset` -> hardware reset. Resumes execution. GDBHardwareReset.
 
 `debug creset` -> core reset. Suspends execution. GDBCoreReset.
@@ -83,5 +88,6 @@ freq < 150 kHz -> 4
 ```
 
 ### Close
+`debug disable` -> sent when closing the interface. GDBClose.
 
 `set vectorcatch 0` -> GDBClose
