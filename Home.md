@@ -27,25 +27,16 @@ assert srst
 
 `speed` -> 
 
-`disable` -> 
-
 `mfg` -> 
 
 `mode` -> 
 
 `dfu-update` -> 
 
-`version` -> 
 
-`debug` -> 
+`getu` -> 10e000e0050000000099a200a096ec09d34d62106a04010000009a02707f002000000000987f00200c1e0000941c000083de1b43607f0020e8030000dc1b000000000001
 
-`getu0` -> 
-
-`getu1` -> 
-
-`setu0` -> 
-
-`setu1` -> 
+`setu` -> 
 
 ### Debug
 send qSupprted before using
