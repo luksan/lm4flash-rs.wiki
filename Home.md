@@ -9,47 +9,79 @@ assert srst
 ## commands
 ### Setup and ctrl
 `qSupported` -> `PacketSize=1828;qXfer:memory-map:read+` initializes the interface
+
 `resettype` -> 
+
 `stepirq` -> 
+
 `xtal` -> 
+
 `trace` -> 
+
 `speed` -> 
+
 `disable` -> 
+
 `mfg` -> 
+
 `mode` -> 
+
 `dfu-update` -> 
+
 `version` -> 
+
 `debug` -> 
+
 `getu0` -> 
+
 `getu1` -> 
+
 `setu0` -> 
+
 `setu1` -> 
+
 ### Debug
 send qSupprted before using
 
 `?` -> `S00` halts core
+
 `c` -> core run
+
 `s` -> core step
+
 `p{register:x}` -> read register
+
 `P{register:x}=<hexify> -> write register
+
 `x{address:08x},{length:08x}` -> <esacped data> read memory
+
 `X{address:08x},{length:08x}:<escaped data>` -> write memory
 
 ## rCmd - Remote commands?
 These are sent hex encoded.
+
 `version` -> returns the FW version of the ICDI controller
+
 `debug unlock` -> clears all flash and user settings, device as new. GDBUnlock.
+
 `debug disable` -> sent when closing the interface. GDBClose.
+
 `debug hreset` -> hardware reset. Resumes execution. GDBHardwareReset.
+
 `debug creset` -> core reset. Suspends execution. GDBCoreReset.
+
 `debug sreset` -> system reset. Suspends execution. GDBSystemReset.
+
 ### Init
 `debug clock {:c}` -> `OK` where c is an actual byte value in [0-4]. Sent during init. GDBClock
+```
 freq > 750 kHz -> 0
 freq > 300 kHz -> 1
 freq > 200 kHz -> 2
 freq > 150 kHz -> 3
 freq < 150 kHz -> 4 
+```
 
 ### Close
+
 `set vectorcatch 0` -> GDBClose
