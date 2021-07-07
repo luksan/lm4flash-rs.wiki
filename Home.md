@@ -9,6 +9,7 @@ assert srst
 ## commands
 ### Setup and ctrl
 `qSupported` -> `PacketSize=1828;qXfer:memory-map:read+` initializes the interface
+
 `qXfer` -> Sends the memory layout as xml, with trailing NUL after the checksum
 
 ### Flash programming
@@ -16,24 +17,6 @@ assert srst
 
 `vFlashErase:{address:08x},{len:08x}` -> erase a flash page. send 0,0 to erase the entire flash
 
-### Other
-`resettype` -> 
-
-`stepirq` -> 
-
-`xtal` -> 
-
-`trace` -> 
-
-`speed` -> 
-
-`mfg` -> 
-
-`mode` -> 
-
-`getu` -> 10e000e0050000000099a200a096ec09d34d62106a04010000009a02707f002000000000987f00200c1e0000941c000083de1b43607f0020e8030000dc1b000000000001
-
-`setu` -> 
 
 ### Debug
 send qSupported before using
