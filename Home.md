@@ -9,7 +9,7 @@ assert srst
 ## commands
 ### Setup and ctrl
 `qSupported` -> `PacketSize=1828;qXfer:memory-map:read+` initializes the interface
-
+`qXfer` -> Sends the memory layout as xml, with trailing NUL after the checksum
 
 ### Flash programming
 `vFlashWrite:{address:08x}:<escaped data>` -> writes data to flash at given address
@@ -31,15 +31,12 @@ assert srst
 
 `mode` -> 
 
-`dfu-update` -> 
-
-
 `getu` -> 10e000e0050000000099a200a096ec09d34d62106a04010000009a02707f002000000000987f00200c1e0000941c000083de1b43607f0020e8030000dc1b000000000001
 
 `setu` -> 
 
 ### Debug
-send qSupprted before using
+send qSupported before using
 
 `?` -> `S00` halts core
 
@@ -56,18 +53,30 @@ send qSupprted before using
 `X{address:08x},{length:08x}:<escaped data>` -> write memory
 
 ## rCmd - Remote commands?
-These are sent hex encoded.
+These are sent hex encoded, with qRcmd
 
 `version` -> returns the FW version of the ICDI controller
 
-`debug unlock` -> clears all flash and user settings, device as new. GDBUnlock.
+`dfu-update` -> 
 
-`debug hreset` -> hardware reset. Resumes execution. GDBHardwareReset.
+- `debug unlock` -> clears all flash and user settings, device as new. GDBUnlock.
+- `debug hreset` -> hardware reset. Resumes execution. GDBHardwareReset.
+- `debug creset` -> core reset. Suspends execution. GDBCoreReset.
+- `debug sreset` -> system reset. Suspends execution. GDBSystemReset.
+- `debug mode` ->
+- `debug disable` ->
+- `debug speed` ->
+- `debug trace` ->
 
-`debug creset` -> core reset. Suspends execution. GDBCoreReset.
+- `set resettype` ->
+- `set vectorcatch` ->
+- `set stepirq` ->
+- `set xtal` ->
 
-`debug sreset` -> system reset. Suspends execution. GDBSystemReset.
-
+- `mfg getu0` -> 
+- `mfg getu1` -> 
+- `mfg setu0` -> 
+- `mfg setu1` -> 
 ### Init
 `debug clock {:c}` -> `OK` where c is an actual byte value in [0-4]. Sent during init. GDBClock
 ```
