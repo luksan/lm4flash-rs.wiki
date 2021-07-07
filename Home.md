@@ -44,6 +44,8 @@ send qSupported before using
 
 `s` -> core step
 
+`z{int}` ->
+
 `p{register:x}` -> read register
 
 `P{register:x}=<hexify> -> write register
