@@ -27,9 +27,15 @@ send qSupported before using
 
 `g` -> read all core registers
 
+`i` ->
+
+`m{:x},{length:x}` -> like `x`, but the meory is returned hex encoded, instead of as raw LE bytes.
+
 `p{register:x}` -> read register
 
 `P{register:x}=<hexify> -> write register
+
+`v` ->
 
 `x{address:08x},{length:08x}` -> <esacped data> read memory
 
