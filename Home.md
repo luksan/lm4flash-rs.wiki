@@ -44,7 +44,7 @@ send qSupported before using
 
 `z{int}` ->
 
-`Z{:x},` -> first arg starts with '1'
+`Z1,{:x},` -> 
 
 ## rCmd - Remote commands?
 These are sent hex encoded, with qRcmd
