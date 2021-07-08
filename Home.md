@@ -2,6 +2,8 @@ Welcome to the lm4flash-rs wiki!
 
 # ICDI commands
 
+It seems that ICDI uses a subset of the commands found at https://sourceware.org/gdb/onlinedocs/gdb/Packets.html
+
 ## commands
 ### Setup and ctrl
 `qSupported` -> `PacketSize=1828;qXfer:memory-map:read+` initializes the interface
@@ -13,6 +15,9 @@ Welcome to the lm4flash-rs wiki!
 
 `vFlashErase:{address:08x},{len:08x}` -> erase a flash page. send 0,0 to erase the entire flash
 
+`vFlashDone` -> 
+
+`vCont?` ->
 
 ### Debug
 send qSupported before using
@@ -22,8 +27,6 @@ send qSupported before using
 `c` -> core run
 
 `s` -> core step
-
-`z{int}` ->
 
 `g` -> read all core registers
 
@@ -35,15 +38,13 @@ send qSupported before using
 
 `P{register:x}=<hexify> -> write register
 
-`v` ->
-
 `x{address:08x},{length:08x}` -> <esacped data> read memory
 
 `X{address:08x},{length:08x}:<escaped data>` -> write memory
 
-`z` ->
+`z{int}` ->
 
-`Z` ->
+`Z{:x},` -> first arg starts with '1'
 
 ## rCmd - Remote commands?
 These are sent hex encoded, with qRcmd
