@@ -1,9 +1,5 @@
 Welcome to the lm4flash-rs wiki!
 
-# unavailable
-assert srst
-
-
 # ICDI commands
 
 ## commands
