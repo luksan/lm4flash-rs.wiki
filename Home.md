@@ -29,6 +29,8 @@ send qSupported before using
 
 `z{int}` ->
 
+`g` -> read all core registers
+
 `p{register:x}` -> read register
 
 `P{register:x}=<hexify> -> write register
