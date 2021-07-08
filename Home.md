@@ -35,6 +35,10 @@ send qSupported before using
 
 `X{address:08x},{length:08x}:<escaped data>` -> write memory
 
+`z` ->
+
+`Z` ->
+
 ## rCmd - Remote commands?
 These are sent hex encoded, with qRcmd
 
