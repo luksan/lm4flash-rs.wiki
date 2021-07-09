@@ -85,3 +85,6 @@ freq < 150 kHz -> 4
 `debug disable` -> sent when closing the interface. GDBClose.
 
 `set vectorcatch 0` -> GDBClose
+
+# JTAG / ARM references
+Debog register E000EDF4 https://developer.arm.com/documentation/ddi0439/b/Debug/About-debug/Debug-register-summary
