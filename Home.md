@@ -6,7 +6,7 @@ It seems that ICDI uses a subset of the commands found at https://sourceware.org
 
 ## commands
 ### Setup and ctrl
-`qSupported` -> `PacketSize=1828;qXfer:memory-map:read+` initializes the interface
+`qSupported` -> `PacketSize=1828;qXfer:memory-map:read+` initializes the interface. Note that the PacketSize is a hexadecimal number.
 
 `qXfer` -> Sends the memory layout as xml, with trailing NUL after the checksum
 
